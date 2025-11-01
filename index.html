@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dynamic Blog</title>
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 🌈 Navbar Header -->
+  <header class="navbar">
+    <div class="nav-left">
+      <h1><i class="fa-solid fa-pen-nib"></i>UM Blogs</h1>
+    </div>
+
+    <div class="nav-right">
+      <input type="text" id="searchInput" placeholder="Search post..." />
+      <button id="addPostBtn"><i class="fa-solid fa-plus"></i> Add Post</button>
+    </div>
+  </header>
+
+  <!-- 📰 Blog Container -->
+  <main id="blogList" class="blog-list"></main>
+
+  <!-- 🪄 Modal for Add/Edit & Read More -->
+  <div class="modal" id="postModal">
+    <div class="modal-content">
+      <span id="closeModal">&times;</span>
+
+      <h2 id="modalTitle">Add New Post</h2>
+
+      <!-- Read More container -->
+      <div id="readMoreContainer" style="display:none;">
+        <img id="readMoreImage" src="" alt="Blog Image" />
+        <h3 id="readMoreTitle"></h3>
+        <p id="readMoreContent"></p>
+        <small id="readMoreDate"></small>
+
+        <!-- Categories / Tags -->
+        <div id="readMoreTags"></div>
+
+        <!-- Social Sharing -->
+        <div class="social-share">
+          <a class="facebook" href="#" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+          <a class="twitter" href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+          <a class="linkedin" href="#" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+
+        <!-- Comments Section -->
+        <div id="commentsSection">
+          <h4>Comments</h4>
+          <form id="commentForm">
+            <input type="text" id="commentName" placeholder="Your Name" required />
+            <textarea id="commentMessage" placeholder="Your Comment" rows="3" required></textarea>
+            <button type="submit"><i class="fa-solid fa-paper-plane"></i> Submit</button>
+          </form>
+          <div id="commentsList"></div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="modal-nav">
+          <button id="prevPost"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+          <button id="nextPost">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Form for Add/Edit -->
+      <form id="postForm">
+        <input type="hidden" id="postId" />
+        <input type="text" id="title" placeholder="Post Title" required />
+        <input type="text" id="image" placeholder="Image URL (optional)" />
+        <input type="text" id="tags" placeholder="Categories / Tags (comma separated)" />
+        <textarea id="content" placeholder="Write your blog content..." rows="5" required></textarea>
+        <button type="submit" id="savePostBtn"><i class="fa-solid fa-save"></i> Save Post</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ⚡ Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 UM Blogs | Built with ❤️ by <strong>Navpreet</strong></p>
+  </footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
